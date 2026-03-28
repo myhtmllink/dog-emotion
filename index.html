@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狗狗与你的灵魂羁绊测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#FDFBF7;color:#4A4A4A;padding:20px;max-width:420px;margin:0 auto}
+.cover{display:block;background:#fff;border-radius:24px;padding:40px 24px;box-shadow:0 4px 24px rgba(0,0,0,0.05);text-align:center}
+.cover h1{font-size:26px;font-weight:800;margin-bottom:12px}
+.cover .intro{background:#fef2f5;border-radius:16px;padding:16px;margin:20px 0;font-size:14px;line-height:1.6;text-align:left}
+.cover .intro h3{color:#ff5e87;font-size:16px;margin-bottom:8px}
+.btn-start{width:100%;background:#FF758C;color:#fff;border:none;border-radius:16px;padding:18px;font-size:17px;font-weight:600;margin-top:20px}
+.question-box{display:none;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 4px 24px rgba(0,0,0,0.05)}
+.question-box.active{display:block}
+.question-page{display:none}
+.question-page.active{display:block}
+.progress{height:8px;background:#f1f1f5;border-radius:99px;margin-bottom:20px}
+.progress-inner{height:100%;background:linear-gradient(to right,#FF9A9E,#FF758C);border-radius:99px;transition:width 0.3s ease}
+.q-num{font-size:14px;color:#999;margin-bottom:8px}
+.q-text{font-size:18px;font-weight:700;margin-bottom:24px;line-height:1.4}
+.option{background:#F9F9F9;padding:16px 18px;border-radius:16px;margin-bottom:12px;cursor:pointer;font-size:16px;transition:all 0.2s ease;position:relative}
+.option:hover{background:#f2f2f7}
+.option.selected{background:#FF758C;color:#fff}
+.option.selected::after{content:"✓";position:absolute;right:16px;font-weight:bold}
+.btn-group{display:flex;gap:12px;margin-top:16px}
+.btn-prev{flex:1;background:#E2E2E4;color:#666;border:none;border-radius:16px;padding:18px}
+.btn-next{flex:2;background:#FF758C;color:#fff;border:none;border-radius:16px;padding:18px;font-size:17px;font-weight:600}
+.btn-next:disabled{background:#E2E2E4;color:#999}
+.result-box{display:none;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 4px 24px rgba(0,0,0,0.05);margin-top:20px}
+.result-box.active{display:block}
+.main-title{font-size:32px;font-weight:800;text-align:center;margin:8px 0}
+.main-title.gold{background:linear-gradient(135deg,#FFD700,#FF758C);-webkit-background-clip:text;color:transparent}
+.sub-title{font-size:18px;font-weight:600;color:#FF758C;text-align:center;margin-bottom:20px}
+.score-box{text-align:center;margin:0 0 24px}
+.total-score{display:inline-block;background:#FFF0F5;color:#FF758C;padding:10px 20px;border-radius:20px;font-size:16px;font-weight:700}
+.tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.tag{background:#FFF0F5;color:#FF758C;padding:10px 16px;border-radius:20px;font-size:14px;font-weight:600}
+.tip-bubble{background:#FFF0F5;color:#FF758C;padding:8px 12px;border-radius:12px;font-size:13px;text-align:center;margin:10px 0}
+.section{margin:32px 0}
+.section-head{font-size:18px;font-weight:700;margin-bottom:16px;color:#333}
+.desc{line-height:1.8;font-size:16px;color:#444;margin-bottom:14px;white-space:pre-line;}
+.bar-box{margin:16px 0}
+.bar-text{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:6px}
+.bar-desc{font-size:14px;color:#888;margin-bottom:8px}
+.bar{height:10px;background:#f1f1f5;border-radius:6px}
+.bar-fill{height:100%;background:linear-gradient(to right,#FF9A9E,#FF758C);border-radius:6px}
+.copy-box{background:#fef2f5;border-radius:16px;padding:18px;margin:20px 0;text-align:center}
+.copy-title{font-size:15px;color:#ff5e87;font-weight:700;margin-bottom:10px}
+.copy-btn{background:#fff;color:#FF758C;border:1px solid #FF758C;padding:10px 16px;border-radius:12px;font-weight:600}
+.final-quote{background:#FFF0F5;border-radius:16px;padding:20px;text-align:center;margin:30px 0;color:#ff5e87;font-weight:600}
+.btn-share{width:100%;background:#FF758C;color:#fff;padding:20px;border-radius:18px;font-weight:700;border:none;font-size:17px;margin-bottom:12px}
+.btn-restart{text-align:center;color:#999;padding:10px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="cover" id="cover">
+  <h1>🐾 狗狗与你的灵魂羁绊</h1>
+  <div class="intro">
+    <h3>深度心理测试</h3>
+    它对你，是依赖、崇拜、陪伴，还是灵魂相依？<br>
+    测出你们真实的关系模式 + 狗格MBTI<br>
+    题目走心，答案深入人心
+  </div>
+  <button class="btn-start" onclick="goTest()">开始测试</button>
+</div>
+
+<div class="question-box" id="question-box">
+  <div class="question-page active" data-page="1">
+    <div class="progress"><div class="progress-inner" style="width:5%"></div></div>
+    <div class="q-num">1/20</div>
+    <div class="q-text">你回家开门那一刻，它的第一反应更接近？</div>
+    <div class="option" data-score="1">飞奔而来，激动到无法平静</div>
+    <div class="option" data-score="2">摇尾巴迎接，但很快恢复平静</div>
+    <div class="option" data-score="5">抬头看你一眼，继续做自己的事</div>
+    <div class="option" data-score="3">在远处观望，确认是你才靠近</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="2">
+    <div class="progress"><div class="progress-inner" style="width:10%"></div></div>
+    <div class="q-num">2/20</div>
+    <div class="q-text">它面对陌生人时，更像哪种状态？</div>
+    <div class="option" data-score="5">警惕戒备，非常有领地意识</div>
+    <div class="option" data-score="1">温和友善，愿意接受亲近</div>
+    <div class="option" data-score="3">好奇试探，但保持安全距离</div>
+    <div class="option" data-score="2">无所谓，自顾自放松</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="3">
+    <div class="progress"><div class="progress-inner" style="width:15%"></div></div>
+    <div class="q-num">3/20</div>
+    <div class="q-text">它睡觉时，更倾向于？</div>
+    <div class="option" data-score="1">紧贴着你，一定要感受到你</div>
+    <div class="option" data-score="5">占据舒服的中心位置</div>
+    <div class="option" data-score="2">找安静角落，互不打扰</div>
+    <div class="option" data-score="4">睡在能守护你的位置</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="4">
+    <div class="progress"><div class="progress-inner" style="width:20%"></div></div>
+    <div class="q-num">4/20</div>
+    <div class="q-text">你叫它名字，它的回应方式透露？</div>
+    <div class="option" data-score="1">立刻奔向你，毫不犹豫</div>
+    <div class="option" data-score="3">耳朵微动，用眼神回应你</div>
+    <div class="option" data-score="5">假装没听见，看心情回应</div>
+    <div class="option" data-score="2">看你一眼，继续原地放松</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="5">
+    <div class="progress"><div class="progress-inner" style="width:25%"></div></div>
+    <div class="q-num">5/20</div>
+    <div class="q-text">它犯错被发现时，真实态度是？</div>
+    <div class="option" data-score="1">立刻示弱，眼神委屈讨好</div>
+    <div class="option" data-score="5">理直气壮，甚至反过来瞪你</div>
+    <div class="option" data-score="3">装傻卖萌，试图蒙混过关</div>
+    <div class="option" data-score="2">无所谓，下次依然如故</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="6">
+    <div class="progress"><div class="progress-inner" style="width:30%"></div></div>
+    <div class="q-num">6/20</div>
+    <div class="q-text">散步时，它与你的位置关系更像？</div>
+    <div class="option" data-score="4">走在前方，带你探索世界</div>
+    <div class="option" data-score="1">乖乖随行，时刻在意你的位置</div>
+    <div class="option" data-score="5">自由探索，完全沉浸自己世界</div>
+    <div class="option" data-score="2">紧紧跟随，不愿离开半步</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="7">
+    <div class="progress"><div class="progress-inner" style="width:35%"></div></div>
+    <div class="q-num">7/20</div>
+    <div class="q-text">家里出现异常动静，它会？</div>
+    <div class="option" data-score="5">高度警觉，第一时间警告</div>
+    <div class="option" data-score="1">靠近你，寻求安全感</div>
+    <div class="option" data-score="3">害怕回避，躲到安全区域</div>
+    <div class="option" data-score="2">淡定无感，并不在意</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="8">
+    <div class="progress"><div class="progress-inner" style="width:40%"></div></div>
+    <div class="q-num">8/20</div>
+    <div class="q-text">你专注做事不理它，它通常会？</div>
+    <div class="option" data-score="1">安静陪伴，在一旁默默守着你</div>
+    <div class="option" data-score="5">主动打断，要求你关注它</div>
+    <div class="option" data-score="3">自己玩耍，不打扰你</div>
+    <div class="option" data-score="2">失落离开，自己找地方休息</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="9">
+    <div class="progress"><div class="progress-inner" style="width:45%"></div></div>
+    <div class="q-num">9/20</div>
+    <div class="q-text">面对食物，它的态度更接近？</div>
+    <div class="option" data-score="5">极度护食，不容许任何靠近</div>
+    <div class="option" data-score="1">温和等待，听从你的指令</div>
+    <div class="option" data-score="3">只在意美味，普通食物无所谓</div>
+    <div class="option" data-score="2">看心情进食，不被食物控制</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="10">
+    <div class="progress"><div class="progress-inner" style="width:50%"></div></div>
+    <div class="q-num">10/20</div>
+    <div class="q-text">你假装严肃或低落，它会？</div>
+    <div class="option" data-score="1">立刻察觉，温柔安抚你</div>
+    <div class="option" data-score="5">一脸茫然，不知道发生什么</div>
+    <div class="option" data-score="3">谨慎观察，不敢轻易靠近</div>
+    <div class="option" data-score="2">不受影响，依旧放松自在</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="11">
+    <div class="progress"><div class="progress-inner" style="width:55%"></div></div>
+    <div class="q-num">11/20</div>
+    <div class="q-text">它独处时，更常处于什么状态？</div>
+    <div class="option" data-score="1">焦虑不安，频繁寻找你</div>
+    <div class="option" data-score="5">放松自在，完全享受独处</div>
+    <div class="option" data-score="3">安静观察环境，保持警觉</div>
+    <div class="option" data-score="2">安稳休息，内心平静</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="12">
+    <div class="progress"><div class="progress-inner" style="width:60%"></div></div>
+    <div class="q-num">12/20</div>
+    <div class="q-text">它表达情绪的方式更偏向？</div>
+    <div class="option" data-score="5">直接强烈，开心愤怒都很外放</div>
+    <div class="option" data-score="1">细腻温柔，用陪伴表达在意</div>
+    <div class="option" data-score="3">克制内敛，很少明显表露</div>
+    <div class="option" data-score="2">平稳淡然，情绪波动很小</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="13">
+    <div class="progress"><div class="progress-inner" style="width:65%"></div></div>
+    <div class="q-num">13/20</div>
+    <div class="q-text">它接受抚摸与亲近的态度是？</div>
+    <div class="option" data-score="1">极度享受，主动靠近求抚摸</div>
+    <div class="option" data-score="5">被动接受，太久会不耐烦</div>
+    <div class="option" data-score="3">温和接受，但保持边界感</div>
+    <div class="option" data-score="2">只接受特定部位的触碰</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="14">
+    <div class="progress"><div class="progress-inner" style="width:70%"></div></div>
+    <div class="q-num">14/20</div>
+    <div class="q-text">当你关注别的小动物，它会？</div>
+    <div class="option" data-score="1">明显吃醋，试图夺回关注</div>
+    <div class="option" data-score="5">毫不在意，完全无所谓</div>
+    <div class="option" data-score="3">默默观察，内心略有波动</div>
+    <div class="option" data-score="2">表面淡定，实则悄悄在意</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="15">
+    <div class="progress"><div class="progress-inner" style="width:75%"></div></div>
+    <div class="q-num">15/20</div>
+    <div class="q-text">它在家庭关系里的角色更像？</div>
+    <div class="option" data-score="5">被侍奉的王者，全家以它为中心</div>
+    <div class="option" data-score="1">听话懂事的家人，遵守规则</div>
+    <div class="option" data-score="3">平等自在的室友，互不干涉</div>
+    <div class="option" data-score="2">需要被照顾的小孩，依赖感强</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="16">
+    <div class="progress"><div class="progress-inner" style="width:80%"></div></div>
+    <div class="q-num">16/20</div>
+    <div class="q-text">你离家较久，再次见面它会？</div>
+    <div class="option" data-score="1">情绪激动，久久无法平复</div>
+    <div class="option" data-score="5">淡定如常，仿佛你刚离开</div>
+    <div class="option" data-score="3">温柔迎接，很快恢复常态</div>
+    <div class="option" data-score="2">守在你身边，不愿再离开</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="17">
+    <div class="progress"><div class="progress-inner" style="width:85%"></div></div>
+    <div class="q-num">17/20</div>
+    <div class="q-text">它主动亲近你，通常是因为？</div>
+    <div class="option" data-score="1">真心依恋，想要和你在一起</div>
+    <div class="option" data-score="5">有需求时，才会主动找你</div>
+    <div class="option" data-score="3">无聊时，把你当作陪伴</div>
+    <div class="option" data-score="2">安心感强，在你身边最放松</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="18">
+    <div class="progress"><div class="progress-inner" style="width:90%"></div></div>
+    <div class="q-num">18/20</div>
+    <div class="q-text">面对零食奖励，它的表现是？</div>
+    <div class="option" data-score="5">可以放下一切，只为得到食物</div>
+    <div class="option" data-score="1">礼貌等待，遵守秩序</div>
+    <div class="option" data-score="3">急切想要，但仍会克制</div>
+    <div class="option" data-score="2">挑口味，不合心意不感兴趣</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="19">
+    <div class="progress"><div class="progress-inner" style="width:95%"></div></div>
+    <div class="q-num">19/20</div>
+    <div class="q-text">它的睡眠状态更接近？</div>
+    <div class="option" data-score="5">深沉放松，几乎雷打不动</div>
+    <div class="option" data-score="1">浅眠警觉，一点动静就醒</div>
+    <div class="option" data-score="3">偶尔抽动，梦境丰富</div>
+    <div class="option" data-score="2">安静踏实，睡得很安稳</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="20">
+    <div class="progress"><div class="progress-inner" style="width:100%"></div></div>
+    <div class="q-num">20/20</div>
+    <div class="q-text">你内心觉得，它更像你的？</div>
+    <div class="option" data-score="1">精神支柱，治愈你的小天使</div>
+    <div class="option" data-score="5">独立个体，有自己灵魂的存在</div>
+    <div class="option" data-score="3">安静知己，沉默的倾听者</div>
+    <div class="option" data-score="2">并肩伙伴，彼此陪伴的家人</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">查看结果</button>
+    </div>
+  </div>
+</div>
+
+<div class="result-box" id="result-box">
+  <div class="main-title gold" id="r-title">灵魂羁绊结果</div>
+  <div class="sub-title" id="r-sub">你们的关系模式</div>
+  <div class="score-box"><div class="total-score" id="r-score"></div></div>
+  <div style="text-align:center;font-weight:bold;margin-bottom:12px">🐾 它的真实灵魂画像</div>
+  <div class="tags" id="r-dog-setting"></div>
+  <div class="tags" id="r-tags"></div>
+  <div class="tip-bubble">💡 有些爱不说出口，但灵魂早已认出彼此</div>
+
+  <div class="section">
+    <div class="section-head">❤️ 羁绊深度分析</div>
+    <div id="r-bars"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">💘 它对你的真实定位</div>
+    <div class="desc" id="r-love-level" style="color:#ff5e87;font-weight:600"></div>
+    <div class="desc" id="r-scene-detail"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">👀 依恋模式</div>
+    <div class="desc" id="r-eye"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">👶 灵魂年龄</div>
+    <div class="desc" id="r-age"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">💓 它爱你的隐秘方式</div>
+    <div class="desc" id="r-love-way" style="color:#ff5e87"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">👁️ 在它灵魂里，你是？</div>
+    <div class="desc" id="r-view"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">🧠 狗格MBTI·深度解析</div>
+    <div class="desc" id="r-mbti"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">🐶 在同类眼中，它是？</div>
+    <div class="desc" id="r-otherdog"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">📚 走进它内心的方式</div>
+    <div class="desc" id="r-train"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">🤍 最适合你们的相处模式</div>
+    <div class="desc" id="r-guide"></div>
+  </div>
+
+  <div class="copy-box">
+    <div class="copy-title">📱 走心文案</div>
+    <div class="copy-text" id="r-copy"></div>
+    <button class="copy-btn" onclick="copy(this)">复制文案</button>
+  </div>
+
+  <div class="final-quote">
+    一生很短，它却用全部时光陪伴你。<br>
+    谢谢你，成为它生命里唯一的光。
+  </div>
+
+  <button class="btn-share">🐾 保存我的结果</button>
+  <div class="btn-restart" onclick="location.reload()">再测一次</div>
+</div>
+
+<script>
+let currentPage = 1;
+const totalQuestions = 20;
+let scoreList = Array(totalQuestions + 1).fill(0);
+
+function goTest() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('question-box').classList.add('active');
+  showPage(1);
+}
+
+function showPage(n) {
+  currentPage = n;
+  document.querySelectorAll('.question-page').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.question-page[data-page="${n}"]`).classList.add('active');
+  
+  const pageEl = document.querySelector(`.question-page[data-page="${n}"]`);
+  const opts = pageEl.querySelectorAll('.option');
+  opts.forEach(o => o.classList.remove('selected'));
+  const s = scoreList[n];
+  if (s !== 0) {
+    opts.forEach(o => {
+      if (parseInt(o.dataset.score) === s) o.classList.add('selected');
+    });
+  }
+}
+
+function goPrev() {
+  if (currentPage > 1) showPage(currentPage - 1);
+}
+
+document.querySelectorAll('.option').forEach(opt => {
+  opt.addEventListener('click', function() {
+    const page = parseInt(this.closest('.question-page').dataset.page);
+    const score = parseInt(this.dataset.score);
+    scoreList[page] = score;
+    const opts = this.parentElement.querySelectorAll('.option');
+    opts.forEach(o => o.classList.remove('selected'));
+    this.classList.add('selected');
+    setTimeout(() => {
+      if (currentPage < totalQuestions) showPage(currentPage + 1);
+    }, 200);
+  });
+});
+
+document.querySelectorAll('.btn-next').forEach(btn => {
+  btn.addEventListener('click', function() {
+    if (currentPage < totalQuestions) {
+      showPage(currentPage + 1);
+    } else {
+      const totalScore = scoreList.slice(1).reduce((a, b) => a + b, 0);
+      document.getElementById('question-box').classList.remove('active');
+      document.getElementById('result-box').classList.add('active');
+      showResult(totalScore);
+    }
+  });
+});
+
+const results = [
+{
+min:20,max:39,
+title:"✨ 灵魂归处 · 信仰级羁绊",
+sub:"它把你，当作生命唯一的光",
+tags:["灵魂羁绊","信仰级依恋","精神支柱"],
+dogSetting:["满眼是你","忠诚守护","温柔懂事"],
+score:"羁绊深度 99% · 灵魂相依",
+bars:[
+{n:"忠诚度",p:99,desc:"你是它生命的全部意义"},
+{n:"共情力",p:98,desc:"能读懂你所有情绪"},
+{n:"依恋度",p:99,desc:"离开你便失去安全感"}
+],
+love:"在它的世界里，你不是主人，是它灵魂认定的归处。它用全部的信任与温柔，毫无保留地奔向你。",
+sceneDetail:"它会在你低落时安静陪伴，在你出门时痴痴等待，在你回家时用尽全力迎接。它的世界很小，小到只装得下你。",
+eye:"灵魂依恋型 · 认定一人，终身不渝",
+age:"幼态灵魂 · 永远对你保持赤诚与热烈",
+loveWay:"它不会说爱，却用每一次等待、每一次跟随、每一次贴贴，告诉你它有多在乎你。",
+view:"你是它的信仰、归宿、安全感来源，是它愿意用一生守护的光。",
+mbti:"ENFJ 主人公型（灵魂治愈小狗）\n【E 外向】热烈直白地表达爱意，时刻想靠近你\n【N 直觉】精准捕捉你的情绪，天生治愈者\n【F 情感】共情力极强，心软且极度忠诚\n【J 判断】有秩序、懂边界，把你视作唯一中心",
+otherdog:"在同类眼中，它是温柔又坚定的守护者，眼里只有自己的人类。",
+train:"它不需要管教，只需要你的肯定与陪伴，多摸摸它、多看着它，它就会无比满足。",
+guide:"它的爱沉重又纯粹，请你务必温柔以待，不要让它在等待里失落。",
+copy:"原来我是它的灵魂归处。被一只小狗如此坚定地爱着，此生足够治愈✨"
+},
+{
+min:40,max:49,
+title:"🌿 温柔共生 · 家人级羁绊",
+sub:"它依赖你，如同你依赖它",
+tags:["温柔依恋","家人般陪伴","安全感共生"],
+dogSetting:["粘人软糯","敏感细腻","终身陪伴"],
+score:"羁绊深度 97% · 温柔共生",
+bars:[
+{n:"依赖度",p:97,desc:"你是它全部安全感来源"},
+{n:"温顺度",p:90,desc:"听话懂事，只对你撒娇"},
+{n:"粘人度",p:98,desc:"人形挂件，片刻不想分离"}
+],
+love:"它没有把你当高高在上的主人，而是把你当作亲生父母一样依赖。你的存在，就是它活下去的底气。",
+sceneDetail:"它要贴着你睡，要跟着你走，要看着你才安心。你一出门，它就守在门口；你一回家，它就扑进你怀里。",
+eye:"焦虑依恋型 · 太怕失去，所以寸步不离",
+age:"幼崽灵魂 · 一辈子都需要你的疼爱与保护",
+loveWay:"它用撒娇、贴贴、跟随，表达最深的依赖。它不会保护你，但它会永远需要你。",
+view:"你是它的父母、避风港、全世界，是它生命最初也是最后的依赖。",
+mbti:"ISFJ 守卫者型（软糯守护小狗）\n【I 内向】只对你敞开心扉，对外保持距离\n【S 实感】极度需要陪伴、气味与温度的安全感\n【F 情感】内心柔软敏感，害怕被冷落与抛弃\n【J 判断】恋家专一，认定你就不会再改变",
+otherdog:"在同类眼里，它温柔软萌、有点胆小，但对自己的人类无比忠诚。",
+train:"千万不要凶它，它会记很久、难过很久。多给它耐心，它会回报你全部温柔。",
+guide:"出门前跟它说一声，回家后第一时间摸摸它，它就会拥有满满的安全感。",
+copy:"我是它的全世界，它是我的小尾巴。双向依赖，才是最治愈的陪伴🌿"
+},
+{
+min:50,max:59,
+title:"🛡️ 并肩守护 · 伙伴级羁绊",
+sub:"你是它的大哥，它是你的骑士",
+tags:["义气守护","伙伴关系","双向奔赴"],
+dogSetting:["忠心护主","懂事稳重","江湖义气"],
+score:"羁绊深度 92% · 并肩同行",
+bars:[
+{n:"护主度",p:92,desc:"愿意为你挺身而出"},
+{n:"服从度",p:85,desc:"认你为首领，绝对服从"},
+{n:"陪伴度",p:88,desc:"你去哪，它便去哪"}
+],
+love:"它敬你、重你、追随你，把你当作领袖与伙伴。它不会像小孩一样依赖，却会像骑士一样守护。",
+sceneDetail:"散步时它会走在你身侧或前方，有人靠近会下意识挡在你前面，它用行动告诉你：有我在。",
+eye:"崇拜伙伴型 · 你是首领，它是最忠诚的部下",
+age:"少年灵魂 · 讲义气、有担当、热血又温柔",
+loveWay:"它不说甜言蜜语，却用守护、跟随、警惕危险，默默保护你的安全。",
+view:"你是它认可的领袖，是它愿意用一生追随与守护的人。",
+mbti:"ESFJ 执政官型（骑士伙伴小狗）\n【E 外向】社交稳重，有责任感，气场温和坚定\n【S 实感】务实护主，注重现实中的安全与陪伴\n【F 情感】重情重义，对认可的人极度忠心\n【J 判断】懂规则、有秩序，愿意跟随正确的首领",
+otherdog:"在同类眼里，它懂事、可靠、有团队意识，是值得信任的伙伴。",
+train:"给它一点责任感与夸奖，它会表现得超乎你想象的成熟与靠谱。",
+guide:"把它当并肩的家人，而不是宠物，它会回馈你最踏实的守护。",
+copy:"你是我的伙伴，我是你的骑士。不用言语，彼此守护就足够🛡️"
+},
+{
+min:60,max:69,
+title:"☀️ 平等相伴 · 知己级羁绊",
+sub:"我们是朋友，是并肩的知己",
+tags:["平等知己","快乐陪伴","相爱相杀"],
+dogSetting:["快乐自在","随性真实","互不勉强"],
+score:"羁绊深度 85% · 知己相伴",
+bars:[
+{n:"真诚度",p:85,desc:"不讨好、不卑微，真心喜欢你"},
+{n:"自由度",p:65,desc:"追求平等，不愿被控制"},
+{n:"快乐度",p:90,desc:"和你在一起它最放松开心"}
+],
+love:"它不崇拜你，不依赖你，却真心喜欢你。你们是平等的灵魂，是彼此陪伴、一起开心的知己。",
+sceneDetail:"你叫它它看心情，你躺它也躺，你吃它也馋，它活得真实自在，而你刚好喜欢它本来的样子。",
+eye:"平等玩伴型 · 我们地位相同，灵魂契合",
+age:"青年灵魂 · 自由、真实、热爱当下",
+loveWay:"它用最真实的样子面对你，不讨好、不伪装，陪伴就是它最长情的告白。",
+view:"你是最好的朋友、最舒服的室友，是能一起虚度时光的知己。",
+mbti:"ESFP 表演者型（阳光知己小狗）\n【E 外向】热爱生活、爱玩爱闹，情绪外放又直白\n【S 实感】活在当下，注重体验与快乐\n【F 情感】感情真挚，但追求平等与尊重\n【P 感知】随性自由，不爱被束缚，看心情生活",
+otherdog:"在同类眼里，它阳光开朗、人缘好，是走到哪都受欢迎的开心果。",
+train:"别对它太严厉，用快乐引导它，它会愿意主动配合你。",
+guide:"尊重它的个性，陪它疯陪它闹，你们会是最默契的灵魂搭档。",
+copy:"最好的关系不是依附，是平等相伴、彼此治愈☀️"
+},
+{
+min:70,max:79,
+title:"🍖 现实温柔 · 烟火级羁绊",
+sub:"有吃有陪伴，就是它的一生",
+tags:["现实温柔","烟火陪伴","吃货灵魂"],
+dogSetting:["机灵吃货","现实可爱","简单纯粹"],
+score:"羁绊深度 90% · 烟火相伴",
+bars:[
+{n:"亲密度",p:88,desc:"食物加持下，你就是唯一"},
+{n:"服从度",p:60,desc:"有好处才听话，真实不伪装"},
+{n:"干饭魂",p:99,desc:"干饭是狗生第一信仰"}
+],
+love:"它的爱很现实，也很纯粹：你给它温饱，它给你陪伴。它或许不深情，但它足够真实。",
+sceneDetail:"一到饭点就准时出现，吃完就恢复高冷，但在它心里，你依然是稳定可靠的存在。",
+eye:"现实依恋型 · 你给它安稳，它给你陪伴",
+age:"务实灵魂 · 简单、直接、专注当下",
+loveWay:"它不会说情话，但会在每天固定的时间，乖乖等你出现，陪你度过平淡日常。",
+view:"你是长期饭票，是安稳依靠，是它狗生里最重要的人类。",
+mbti:"ENFP 竞选者型（机灵吃货小狗）\n【E 外向】为了喜欢的事物可以非常热情\n【N 直觉】小聪明多，会看脸色、会讨好处\n【F 情感】感情简单直接，谁对它好就跟谁亲\n【P 感知】随性自在，活在当下，及时行乐",
+otherdog:"在同类眼里，它聪明机灵、懂得生存，活得通透又自在。",
+train:"用正向奖励引导它，比严厉管教更有效，它会越来越懂事。",
+guide:"接受它的现实，给它稳定的爱与食物，它会陪你细水长流。",
+copy:"它的爱很简单：你喂饱它，它陪伴你。平凡烟火，也是最深的温柔🍖"
+},
+{
+min:80,max:89,
+title:"🌪️ 野性本我 · 个性级羁绊",
+sub:"它爱你，但更爱做自己",
+tags:["野性本我","独立自我","叛逆真实"],
+dogSetting:["自我中心","叛逆不羁","有勇有谋"],
+score:"羁绊深度 80% · 个性共存",
+bars:[
+{n:"自我意识",p:90,desc:"它有自己的思想与世界"},
+{n:"服从度",p:40,desc:"只做自己想做的事"},
+{n:"活力值",p:85,desc:"精力旺盛，热爱自由"}
+],
+love:"它不是不爱你，只是它更爱自由与自我。它会留在你身边，但灵魂永远不羁。",
+sceneDetail:"它有自己的脾气，有自己的节奏，不会讨好，但会在你真正需要时，默默留在你身边。",
+eye:"独立自我型 · 我选择你，不是服从你",
+age:"成年灵魂 · 有主见、有个性、不被驯服",
+loveWay:"它用不打扰、不离开、默默守护，表达它隐秘又骄傲的爱。",
+view:"你是它选择的家人，是它愿意留在身边的人类，但它永远是它自己。",
+mbti:"ESTP 企业家型（野性灵魂小狗）\n【E 外向】精力旺盛、爱冒险、行动力极强\n【S 实感】注重当下体验，随心所欲\n【T 思考】理性自我，以舒适与利益为先\n【P 感知】不受规则束缚，活成自己的王",
+otherdog:"在同类眼里，它强势、有个性、不好惹，是天生的小领袖。",
+train:"立清晰底线，给足够自由，它会尊重你，也会更爱你。",
+guide:"允许它做自己，你们才能长久舒服地相处。",
+copy:"它野性又自由，却选择留在我身边。这份爱，骄傲又珍贵🌪️"
+},
+{
+min:90,max:99,
+title:"☁️ 淡然陪伴 · 灵魂淡定型",
+sub:"沉默不语，却始终都在",
+tags:["淡定佛系","沉默陪伴","边界感"],
+dogSetting:["高冷稳重","安静内敛","独立成熟"],
+score:"羁绊深度 95% · 淡然相守",
+bars:[
+{n:"情绪稳定",p:95,desc:"内心淡定，波澜不惊"},
+{n:"热情度",p:30,desc:"不粘人、不撒娇、克制内敛"},
+{n:"松弛度",p:99,desc:"与自己相处，也与你相处"}
+],
+love:"它的爱很淡，却很长久。不热烈、不粘人、不张扬，却在你需要的每一刻，都安静地存在。",
+sceneDetail:"你回家它抬个头，你忙碌它不打扰，你休息它安静陪伴，它用最舒服的姿态爱你。",
+eye:"淡漠相守型 · 陪伴是常态，热烈是例外",
+age:"老者灵魂 · 通透、淡然、看透一切",
+loveWay:"它不用时时刻刻贴着你，却会在同一个空间里，默默陪你度过岁岁年年。",
+view:"你是它长久的室友，是稳定的存在，是它平淡岁月里的温柔背景。",
+mbti:"ISTJ 物流师型（淡定老者小狗）\n【I 内向】安静内敛，喜欢独处，不爱社交\n【S 实感】注重舒适与规律，不爱变动\n【T 思考】情绪稳定，理性克制，不外露\n【J 判断】生活有规律，边界感强，不喜打扰",
+otherdog:"在同类眼里，它成熟、低调、不好接近，却很受尊重。",
+train:"不要强行打扰它，给它空间与尊重，它会越来越信任你。",
+guide:"陪伴不必喧哗，安静同在，就是最深的爱。",
+copy:"最好的陪伴是：我在做我的事，它在做它的事，我们都心安☁️"
+},
+{
+min:100,max:200,
+title:"👑 天生王者 · 中心级羁绊",
+sub:"它是王，你是最忠诚的臣民",
+tags:["天生王者","自我中心","傲娇尊贵"],
+dogSetting:["家中帝王","傲娇高冷","支配地位"],
+score:"羁绊深度 90% · 王者与臣民",
+bars:[
+{n:"家庭地位",p:20,desc:"它是中心，你是服务者"},
+{n:"支配欲",p:90,desc:"它主导生活节奏"},
+{n:"傲娇度",p:95,desc:"需要被哄，被重视，被偏爱"}
+],
+love:"它被你宠成了王者，享受你的照顾与偏爱。它依赖你，却又高高在上，爱得骄傲又隐秘。",
+sceneDetail:"它享受你的伺候，接受你的讨好，却很少主动表达，但它内心早已认定你是唯一。",
+eye:"王者支配型 · 它是主人，你是守护者",
+age:"帝王灵魂 · 骄傲、尊贵、自带气场",
+loveWay:"它用允许你照顾它、允许你在身边，表达它独一无二的偏爱。",
+view:"你是它专属的照顾者、守护者，是它狗生里最重要的仆人兼家人。",
+mbti:"ISTP 手艺人型（傲娇帝王小狗）\n【I 内向】外表高冷，内心极有主见与想法\n【S 实感】注重享受、舒适与被照顾\n【T 思考】自我中心，理性且支配欲强\n【P 感知】随性傲娇，看心情给予好脸色",
+otherdog:"在同类眼里，它气场强大、地位尊贵，是天生的领导者。",
+train:"温柔坚持底线，既给它宠爱，也让它懂得尊重。",
+guide:"用爱宠着它，也用规则引导它，你们会是最和谐的帝王与家人。",
+copy:"我负责柴米油盐，它负责可爱高贵。被一只小王者选中，也是一种幸福👑"
+}
+];
+
+function showResult(totalScore) {
+  const res = results.find(r => totalScore >= r.min && totalScore <= r.max) || results[0];
+  document.getElementById('r-title').innerText = res.title;
+  document.getElementById('r-sub').innerText = res.sub;
+  document.getElementById('r-score').innerText = res.score;
+  document.getElementById('r-love-level').innerText = res.love;
+  document.getElementById('r-scene-detail').innerText = res.sceneDetail;
+  document.getElementById('r-eye').innerText = res.eye;
+  document.getElementById('r-age').innerText = res.age;
+  document.getElementById('r-love-way').innerText = res.loveWay;
+  document.getElementById('r-view').innerText = res.view;
+  document.getElementById('r-mbti').innerText = res.mbti;
+  document.getElementById('r-otherdog').innerText = res.otherdog;
+  document.getElementById('r-train').innerText = res.train;
+  document.getElementById('r-guide').innerText = res.guide;
+  document.getElementById('r-copy').innerText = res.copy;
+  document.getElementById('r-tags').innerHTML = res.tags.map(t=>`<div class="tag">${t}</div>`).join('');
+  document.getElementById('r-dog-setting').innerHTML = res.dogSetting.map(t=>`<div class="tag">${t}</div>`).join('');
+  document.getElementById('r-bars').innerHTML = res.bars.map(b=>`
+  <div class="bar-box">
+    <div class="bar-text"><span>${b.n}</span><span>${b.p}%</span></div>
+    <div class="bar-desc">${b.desc}</div>
+    <div class="bar"><div class="bar-fill" style="width:${b.p}%"></div></div>
+  </div>`).join('');
+}
+
+function copy(el) {
+  navigator.clipboard.writeText(document.getElementById('r-copy').innerText).then(()=>{
+    el.innerText = '复制成功';
+    setTimeout(()=>el.innerText='复制文案',800);
+  });
+}
+</script>
+</body>
+</html>
